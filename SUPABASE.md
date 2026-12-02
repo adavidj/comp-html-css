@@ -105,6 +105,7 @@ Seules les adresses de `coachEmails` voient cet espace. Les autres membres voien
 | « Invalid API key » | URL ou clé mal copiée | Recopie les valeurs depuis **Project Settings → API**. |
 | « Email not confirmed » | Confirmation d'e-mail activée | Confirme l'e-mail ou désactive « Confirm email ». |
 | Le classement reste vide | Schéma SQL non exécuté / RLS | Réexécute `supabase/schema.sql`. |
+| `permission denied for table profiles` | Droits d'accès manquants (GRANT) | Réexécute `supabase/schema.sql` : la section 7 accorde les droits aux rôles de l'API. |
 | Les points ne se mettent pas à jour | Clé `service_role` utilisée ou policies manquantes | Utilise la clé `anon` et vérifie les policies. |
 | L'espace Coach est invisible | Adresse absente de `coachEmails` | Ajoute l'adresse exacte du compte dans `js/config.js`. |
 | « Supabase indisponible » | CDN bloqué | Vérifie la connexion ; le site repasse automatiquement en mode local. |

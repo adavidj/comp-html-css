@@ -95,7 +95,13 @@ create trigger on_auth_user_created
 after insert on auth.users
 for each row execute function public.handle_new_user();
 
--- 7. Sécurité au niveau des lignes (RLS)
+-- 7. Droits d'accès pour l'API (RLS filtre ensuite les lignes)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.profiles, public.teams, public.team_members, public.messages to authenticated;
+grant all privileges on public.profiles, public.teams, public.team_members, public.messages to service_role;
+grant execute on function public.touch_updated_at() to authenticated, service_role;
+
+-- 8. Sécurité au niveau des lignes (RLS)
 alter table public.profiles enable row level security;
 alter table public.teams enable row level security;
 alter table public.team_members enable row level security;
