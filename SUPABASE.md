@@ -79,8 +79,8 @@ Le mode cloud fonctionne sur n'importe quel hébergeur statique (voir `DEPLOY.md
 
 ## Ce que fait l'espace Coach
 
-- Nombre de membres, XP cumulés, XP de la semaine, leçons validées, membres actifs sur 7 jours.
-- Tableau trié par XP de la semaine : niveau, XP totale, barre de progression hebdomadaire, leçons, série, dernière activité.
+- Nombre de membres, XP cumulés, XP de la semaine, leçons validées, **quiz éclair réussis**, membres actifs sur 7 jours.
+- Tableau trié par XP de la semaine : niveau, XP totale, barre de progression hebdomadaire, leçons, quiz, série, dernière activité.
 - Bouton **Actualiser** + rafraîchissement automatique toutes les 25 secondes.
 - Export **CSV** pour un bilan de club.
 

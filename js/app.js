@@ -441,7 +441,7 @@ App.renderPath = (view) => {
         return `<div class="lesson-row ${isDone ? "done" : ""} ${isCurrent ? "current" : ""}" data-lesson="${lesson.id}" role="link" tabindex="0" aria-label="Ouvrir la leçon ${H(lesson.title)}">
           <span class="lesson-status">${isDone ? "✓" : isCurrent ? "▶" : String(chapter.lessons.indexOf(lesson) + 1).padStart(2, "0")}</span>
           <div class="lesson-row-main"><h3>${H(lesson.title)}</h3><p>${H(lesson.summary)}</p></div>
-          <div class="lesson-row-meta"><span class="chip">${H(lesson.level)}</span><span>⏱ ${lesson.duration} min</span><span>+${lesson.xp} XP</span></div>
+          <div class="lesson-row-meta">${p.quiz?.[lesson.id] ? `<span class="chip chip-green" title="Quiz éclair réussi">🧠 Quiz ✓</span>` : ""}<span class="chip">${H(lesson.level)}</span><span>⏱ ${lesson.duration} min</span><span>+${lesson.xp} XP</span></div>
           <span class="lesson-row-go" aria-hidden="true">→</span>
         </div>`;
       })
@@ -461,7 +461,7 @@ App.renderPath = (view) => {
       <div>
         <p class="eyebrow">LE PARCOURS</p>
         <h1>De zéro à ton premier portfolio.</h1>
-        <p class="sub">Cinq chapitres, vingt et une leçons. Chaque leçon se termine par un défi vérifié sur ton vrai rendu.</p>
+        <p class="sub">Cinq chapitres, vingt et une leçons. Chaque leçon = une mission, un défi auto-corrigé et un quiz éclair. Tu progresses, tu comprends, tu gagnes de l'XP.</p>
       </div>
       <div class="view-head-actions">
         <a class="btn btn-ghost btn-sm" href="#/arene">Arène <span>⚡</span></a>

@@ -11,6 +11,7 @@
     streak: 0,
     lastActive: null,
     completed: {},
+    quiz: {},
     notes: {},
     drafts: {},
     cards: {},
@@ -30,6 +31,7 @@
     const base = defaultProgress();
     const p = { ...base, ...(raw || {}) };
     p.completed = { ...(raw?.completed || {}) };
+    p.quiz = { ...(raw?.quiz || {}) };
     p.notes = { ...(raw?.notes || {}) };
     p.drafts = { ...(raw?.drafts || {}) };
     p.cards = { ...(raw?.cards || {}) };
@@ -176,6 +178,26 @@
       level: result.afterLevel,
       badges,
       totalXp: result.totalXp,
+    };
+  };
+
+  const markQuiz = (lessonId) => {
+    const p = getProgress();
+    if (!p.completed?.[lessonId]) return { ok: false, reason: "locked", bonus: 0, badges: [] };
+    p.quiz = p.quiz || {};
+    if (p.quiz[lessonId]) return { ok: true, already: true, bonus: 0, badges: [] };
+    p.quiz[lessonId] = { date: P.dayKey() };
+    const result = award(p, 5, 0);
+    saveProgress(p);
+    const badges = checkBadges();
+    return {
+      ok: true,
+      already: false,
+      bonus: 5,
+      xp: result.totalXp,
+      levelUp: result.levelUp,
+      level: result.afterLevel,
+      badges,
     };
   };
 
@@ -477,6 +499,7 @@
     },
     addXp,
     completeLesson,
+    markQuiz,
     recordCardReview,
     recordSprint,
     dailyTasks,

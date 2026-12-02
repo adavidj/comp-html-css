@@ -716,7 +716,7 @@
         <div>
           <p class="eyebrow">ESPACE COACH</p>
           <h1>L'avancée du club.</h1>
-          <p class="sub">Suis les points, les leçons terminées et l'activité de chaque membre. Les données se mettent à jour automatiquement toutes les 25 secondes.</p>
+          <p class="sub">Suis les points, les leçons terminées, les quiz éclair et l'activité de chaque membre. Les données se mettent à jour automatiquement toutes les 25 secondes.</p>
         </div>
         <div class="view-head-actions">
           <button class="btn btn-ghost" type="button" id="coachRefresh">Actualiser</button>
@@ -732,6 +732,7 @@
       const totalXp = rows.reduce((n, r) => n + r.xp, 0);
       const weekXp = rows.reduce((n, r) => n + r.weeklyXp, 0);
       const totalLessons = rows.reduce((n, r) => n + r.lessonsDone, 0);
+      const totalChecks = rows.reduce((n, r) => n + (r.quizzes || 0), 0);
       const active = rows.filter((r) => r.lastActive && PQ.daysBetween(r.lastActive, PQ.dayKey()) <= 7).length;
       const maxWeek = Math.max(1, ...rows.map((r) => r.weeklyXp));
 
@@ -747,7 +748,7 @@
               <div class="coach-bar"><i style="width:${pct}%"></i></div>
               <small>${PQ.formatNumber(r.weeklyXp)} XP cette semaine</small>
             </div>
-            <div class="coach-metric"><b>${r.lessonsDone}</b><small>leçons</small></div>
+            <div class="coach-metric"><b>${r.lessonsDone}</b><small>leçons</small><em>🧠 ${r.quizzes || 0} quiz</em></div>
             <div class="coach-metric"><b>${r.streak}</b><small>série</small></div>
             <div class="coach-active"><small>${r.lastActive ? PQ.relativeDate(r.lastActive) : "jamais"}</small></div>
           </div>`;
@@ -760,6 +761,7 @@
           <div class="coach-stat"><span>⚡</span><div><b>${PQ.formatNumber(totalXp)}</b><small>XP cumulés</small></div></div>
           <div class="coach-stat"><span>📅</span><div><b>${PQ.formatNumber(weekXp)}</b><small>XP cette semaine</small></div></div>
           <div class="coach-stat"><span>✅</span><div><b>${totalLessons}</b><small>leçons validées</small></div></div>
+          <div class="coach-stat"><span>🧠</span><div><b>${totalChecks}</b><small>quiz réussis</small></div></div>
           <div class="coach-stat"><span>🔥</span><div><b>${active}</b><small>actifs (7 j)</small></div></div>
         </section>
         <section class="panel-card">
@@ -774,13 +776,13 @@
                 </div>`
               : `<div class="empty-mini">Aucun membre pour l'instant. Invite ton premier apprenant à créer son compte.</div>`
           }
-          <div class="lb-note"><span aria-hidden="true">ⓘ</span><p>Espace visible uniquement par les responsables listés dans <code>js/config.js</code>. Les points sont synchronisés à chaque leçon, sprint ou carte révisée.</p></div>
+          <div class="lb-note"><span aria-hidden="true">ⓘ</span><p>Espace visible uniquement par les responsables listés dans <code>js/config.js</code>. Les points et les quiz sont synchronisés à chaque leçon, sprint ou carte révisée.</p></div>
         </section>`;
 
       view.querySelector("#coachExport")?.addEventListener("click", () => {
-        const header = "Nom;Email;Niveau;XP totale;XP semaine;Leçons;Série;Dernière activité";
+        const header = "Nom;Email;Niveau;XP totale;XP semaine;Leçons;Quiz réussis;Série;Dernière activité";
         const lines = sorted.map((r) =>
-          [r.name, r.email, r.level.level, r.xp, r.weeklyXp, r.lessonsDone, r.streak, r.lastActive || ""]
+          [r.name, r.email, r.level.level, r.xp, r.weeklyXp, r.lessonsDone, r.quizzes || 0, r.streak, r.lastActive || ""]
             .map((v) => String(v).replace(/;/g, ","))
             .join(";")
         );

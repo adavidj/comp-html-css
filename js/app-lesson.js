@@ -15,13 +15,14 @@
       return;
     }
     const chapter = lesson.chapter;
+    const noCss = Boolean(chapter.noCss);
     const p = PQ.currentProgress();
     const saved = p.drafts?.[lesson.id];
     A.state.attempts = 0;
     A.state.usedSolution = false;
     A.state.activeTab = "html";
     A.state.draftHtml = saved?.html ?? lesson.starterHtml ?? "";
-    A.state.draftCss = saved?.css ?? lesson.starterCss ?? "";
+    A.state.draftCss = noCss ? "" : saved?.css ?? lesson.starterCss ?? "";
     A.state.lessonDirty = false;
     const completed = p.completed?.[lesson.id];
     const prev = A.prevLesson(lesson.id);
@@ -35,8 +36,25 @@
         <span class="chip chip-${chapterChip[chapter.id] || "lime"}">${H(chapter.title)}</span>
         <span class="chip chip-lime">+${lesson.xp} XP</span>
         <span class="chip chip-green" id="lessonStatusChip" ${completed ? "" : "hidden"}>✓ Validée</span>
-        <button class="lesson-jump" type="button" id="jumpWorkspace">Aller au défi ↓</button>
+        <button class="lesson-jump" type="button" id="jumpWorkspace">Aller à l'atelier ↓</button>
       </div>
+
+      <section class="mission-card" aria-labelledby="missionTitle">
+        <div class="mission-main">
+          <span class="mission-ico" aria-hidden="true">🎯</span>
+          <div class="mission-copy">
+            <p class="eyebrow" id="missionTitle">Ta mission</p>
+            <p class="mission-prompt">${H(lesson.challenge.prompt)}</p>
+            <div class="mission-rewards">
+              <span class="chip chip-lime">+${lesson.xp} XP</span>
+              <span class="chip">🧠 Quiz éclair +5 XP</span>
+              ${noCss ? `<span class="chip">HTML pur · aucun CSS</span>` : ""}
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm mission-cta" type="button" id="missionCode">Coder ↓</button>
+        </div>
+        <div class="checks-list" id="lessonChecks"></div>
+      </section>
 
       <div class="lesson-layout">
         <article class="lesson-theory">
@@ -75,32 +93,8 @@
 
         <div class="lesson-workspace">
           <div class="workspace-card">
-            <div class="workspace-head"><span class="dot"></span><b>Atelier de code</b><span class="chip chip-${chapterChip[chapter.id] || "lime"}">Défi auto-corrigé</span></div>
-            <div class="editor-tabs" role="tablist" aria-label="Fichiers">
-              <button class="editor-tab active" type="button" data-lesson-tab="html" role="tab" aria-selected="true">index.html</button>
-              <button class="editor-tab" type="button" data-lesson-tab="css" role="tab" aria-selected="false">style.css</button>
-            </div>
-            <div class="editor-pane">
-              <textarea id="lessonEditor" spellcheck="false" aria-label="Éditeur de code" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-            </div>
-            <div class="editor-actions">
-              <span class="editor-hint">TAB = 2 espaces · CTRL+↵ = vérifier</span>
-              <button class="editor-btn" type="button" id="resetLesson">Réinitialiser</button>
-              <button class="editor-btn" type="button" id="solutionLesson">Solution</button>
-              <button class="editor-btn run" type="button" id="runLesson">▶ Exécuter</button>
-            </div>
-            <div class="preview-block">
-              <div class="preview-bar"><span class="preview-dot"></span> Aperçu en direct
-                <span class="preview-actions"><button type="button" id="fullLesson" title="Plein écran">⛶</button></span>
-              </div>
-              <iframe class="preview-frame" id="lessonPreview" title="Aperçu de ton code"></iframe>
-            </div>
-            <div class="challenge-block">
-              <div class="challenge-title">
-                <span class="chip chip-lime">DÉFI</span>
-                <p>${H(lesson.challenge.prompt)}</p>
-              </div>
-              <div class="checks-list" id="lessonChecks"></div>
+            <div class="workspace-head"><span class="dot"></span><b>Atelier de code</b><span class="chip">${noCss ? "HTML pur" : "Défi auto-corrigé"}</span></div>
+            <div class="challenge-block challenge-block-top">
               <div class="challenge-actions">
                 <button class="btn btn-primary" type="button" id="verifyLesson">Vérifier mes tests</button>
                 <button class="hint-btn" type="button" id="hintLesson">Indice</button>
@@ -109,6 +103,27 @@
               </div>
               <div class="challenge-hint" id="lessonHint">${H(lesson.challenge.hint)}</div>
               <div class="success-banner" id="lessonSuccess"></div>
+              <div class="quiz-block" id="lessonQuiz"></div>
+            </div>
+            <div class="editor-tabs" role="tablist" aria-label="Fichiers">
+              <button class="editor-tab active" type="button" data-lesson-tab="html" role="tab" aria-selected="true">index.html</button>
+              ${noCss ? "" : `<button class="editor-tab" type="button" data-lesson-tab="css" role="tab" aria-selected="false">style.css</button>`}
+            </div>
+            <div class="editor-pane">
+              <textarea id="lessonEditor" spellcheck="false" aria-label="Éditeur de code" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            </div>
+            <div class="editor-actions">
+              <span class="editor-hint">TAB = 2 espaces · CTRL+↵ = vérifier</span>
+              <button class="editor-btn" type="button" id="resetLesson">Réinitialiser</button>
+              <button class="editor-btn" type="button" id="solutionLesson">Solution</button>
+              <button class="editor-btn verify" type="button" id="verifyLessonBottom">✓ Vérifier</button>
+              <button class="editor-btn run" type="button" id="runLesson">▶ Exécuter</button>
+            </div>
+            <div class="preview-block">
+              <div class="preview-bar"><span class="preview-dot"></span> ${noCss ? "Aperçu brut · sans CSS" : "Aperçu en direct"}
+                <span class="preview-actions"><button type="button" id="fullLesson" title="Plein écran">⛶</button></span>
+              </div>
+              <iframe class="preview-frame" id="lessonPreview" title="Aperçu de ton code"></iframe>
             </div>
           </div>
         </div>
@@ -183,6 +198,10 @@
       document.querySelector(".lesson-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(() => editor?.focus(), 450);
     });
+    document.getElementById("missionCode")?.addEventListener("click", () => {
+      document.querySelector(".lesson-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => editor?.focus(), 450);
+    });
     document.getElementById("fullLesson")?.addEventListener("click", () => preview?.requestFullscreen?.());
     document.getElementById("hintLesson")?.addEventListener("click", () => document.getElementById("lessonHint")?.classList.toggle("show"));
     document.getElementById("noteToggle")?.addEventListener("click", () => {
@@ -212,7 +231,7 @@
             className: "btn-primary",
             onClick: () => {
               A.state.draftHtml = lesson.starterHtml || "";
-              A.state.draftCss = lesson.starterCss || "";
+              A.state.draftCss = noCss ? "" : lesson.starterCss || "";
               A.state.usedSolution = false;
               editor.value = A.state.activeTab === "html" ? A.state.draftHtml : A.state.draftCss;
               refreshPreview();
@@ -236,7 +255,7 @@
             className: "btn-primary",
             onClick: () => {
               A.state.draftHtml = lesson.solutionHtml || A.state.draftHtml;
-              A.state.draftCss = lesson.solutionCss || A.state.draftCss;
+              A.state.draftCss = noCss ? "" : lesson.solutionCss || A.state.draftCss;
               A.state.usedSolution = true;
               A.state.activeTab = "html";
               view.querySelectorAll("[data-lesson-tab]").forEach((t) => {
@@ -256,6 +275,95 @@
     document.getElementById("revealLesson")?.addEventListener("click", revealSolution);
 
     let running = false;
+    const renderQuiz = () => {
+      const block = document.getElementById("lessonQuiz");
+      if (!block || !Array.isArray(lesson.quiz) || !lesson.quiz.length) return;
+      const prog = PQ.currentProgress();
+      if (prog.quiz?.[lesson.id]) {
+        block.classList.add("show", "is-done");
+        block.innerHTML = `<div class="quiz-done"><span aria-hidden="true">🧠</span><div><b>Quiz éclair réussi</b><small>+5 XP gagnés. Tu sais expliquer ce que tu as codé, pas seulement le faire.</small></div></div>`;
+        return;
+      }
+      if (!prog.completed?.[lesson.id]) {
+        block.classList.remove("show");
+        return;
+      }
+      const answered = lesson.quiz.map(() => false);
+      block.classList.add("show");
+      block.classList.remove("is-done");
+      block.innerHTML = `
+        <div class="quiz-head">
+          <span class="quiz-ico" aria-hidden="true">🧠</span>
+          <div><b>Quiz éclair · +5 XP</b><small>Une bonne réponse et c'est gagné. Si tu te trompes, lis l'explication et retente : c'est comme ça qu'on progresse.</small></div>
+        </div>
+        ${lesson.quiz
+          .map(
+            (item, qi) => `
+          <div class="quiz-item" data-quiz="${qi}">
+            <p class="quiz-q">${A.renderInline(item.q)}</p>
+            <div class="quiz-options">
+              ${item.options
+                .map(
+                  (opt, oi) =>
+                    `<button class="quiz-option" type="button" data-q="${qi}" data-o="${oi}">${A.renderInline(opt)}</button>`
+                )
+                .join("")}
+            </div>
+            <p class="quiz-why" hidden></p>
+          </div>`
+          )
+          .join("")}
+        <p class="quiz-foot" hidden>✓ Compris ! <b>+5 XP</b> ajoutés.</p>`;
+      block.querySelectorAll(".quiz-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          const item = lesson.quiz[qi];
+          const wrap = block.querySelector(`[data-quiz="${qi}"]`);
+          if (!wrap || wrap.dataset.locked === "1") return;
+          const why = wrap.querySelector(".quiz-why");
+          if (oi !== item.answer) {
+            btn.classList.add("wrong");
+            PQ.sound("error");
+            why.hidden = false;
+            why.classList.remove("ok");
+            why.innerHTML = `<b>Pas tout à fait.</b> ${A.renderInline(item.why)}`;
+            return;
+          }
+          wrap.dataset.locked = "1";
+          wrap.querySelectorAll(".quiz-option").forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add("correct");
+          });
+          why.hidden = false;
+          why.classList.add("ok");
+          why.innerHTML = `<b>Exact.</b> ${A.renderInline(item.why)}`;
+          PQ.sound("success");
+          answered[qi] = true;
+          if (answered.every(Boolean)) {
+            const res = PQ.markQuiz(lesson.id);
+            const foot = block.querySelector(".quiz-foot");
+            if (foot) {
+              foot.hidden = false;
+              foot.innerHTML = res?.already
+                ? "✓ Quiz éclair déjà réussi."
+                : "✓ Compris ! <b>+5 XP</b> ajoutés.";
+              if (res?.badges?.length) {
+                foot.innerHTML += ` Badge${res.badges.length > 1 ? "s" : ""} : ${res.badges
+                  .map((b) => b.icon + " " + b.name)
+                  .join(", ")}.`;
+              }
+            }
+            PQ.confetti(40);
+            if (!res?.already) PQ.toast("+5 XP · quiz éclair", "success", "Tu sais expliquer");
+            A.updateShell();
+            if (res?.levelUp) PQ.toast(`Niveau ${res.level} atteint. Continue comme ça !`, "success", "Level up");
+          }
+        });
+      });
+    };
+    renderQuiz();
+
     const runTests = async () => {
       if (running) return;
       running = true;
@@ -264,11 +372,13 @@
       refreshPreview();
       A.state.attempts++;
       const btn = document.getElementById("verifyLesson");
+      const btnBottom = document.getElementById("verifyLessonBottom");
       const status = document.getElementById("verifyStatus");
       if (btn) {
         btn.disabled = true;
         btn.textContent = "Vérification…";
       }
+      if (btnBottom) btnBottom.disabled = true;
       if (status) status.textContent = `Essai ${A.state.attempts}`;
       A.renderChecks(checksEl, lesson.challenge.checks);
       const results = await A.evaluateChecks(A.state.draftHtml, A.state.draftCss, lesson.challenge.checks);
@@ -279,6 +389,7 @@
         btn.disabled = false;
         btn.textContent = passed === results.length ? "Rejouer les tests" : "Vérifier mes tests";
       }
+      if (btnBottom) btnBottom.disabled = false;
       if (passed === results.length) {
         const res = PQ.completeLesson(lesson, { attempts: A.state.attempts, usedSolution: A.state.usedSolution });
         PQ.sound("success");
@@ -288,9 +399,17 @@
         const banner = document.getElementById("lessonSuccess");
         if (banner) {
           banner.classList.add("show");
-          banner.innerHTML = `<span class="success-ico">✓</span><div><b>Défi validé !</b> ${res.first ? `+${res.xpGain} XP et +${res.crystalGain} cristaux.` : "Bien rejoué — tu gagnes +10 XP de pratique."}${res.badges?.length ? ` Badge${res.badges.length > 1 ? "s" : ""} : ${res.badges.map((b) => b.icon + " " + b.name).join(", ")}.` : ""} ${next ? "" : "Tu as terminé la dernière leçon."}</div>${next ? `<a class="btn btn-sm btn-primary" href="#/lecon/${next.id}">Suivant →</a>` : `<a class="btn btn-sm btn-primary" href="#/lab">Lab →</a>`}`;
+          banner.innerHTML = `<span class="success-ico">✓</span><div><b>Défi validé ! 🔥</b> ${res.first ? `+${res.xpGain} XP et +${res.crystalGain} cristaux.` : "Bien rejoué — tu gagnes +10 XP de pratique."}${res.badges?.length ? ` Badge${res.badges.length > 1 ? "s" : ""} : ${res.badges.map((b) => b.icon + " " + b.name).join(", ")}.` : ""} ${next ? "" : "Tu as terminé la dernière leçon. Respect."}</div>${next ? `<a class="btn btn-sm btn-primary" href="#/lecon/${next.id}">Suivant →</a>` : `<a class="btn btn-sm btn-primary" href="#/lab">Lab →</a>`}`;
         }
         if (res.first) PQ.toast(`+${res.xpGain} XP · +${res.crystalGain} cristaux`, "success", "Leçon validée");
+        renderQuiz();
+        const quizBlock = document.getElementById("lessonQuiz");
+        if (quizBlock?.classList.contains("show")) {
+          setTimeout(() => {
+            const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+            quizBlock.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+          }, 450);
+        }
         A.updateShell();
         if (res.levelUp) {
           PQ.toast(`Niveau ${res.level} atteint. Continue comme ça !`, "success", "Level up");
@@ -299,10 +418,15 @@
         PQ.sound("error");
         PQ.toast(`${results.length - passed} test${results.length - passed > 1 ? "s" : ""} à corriger. Lis le détail et réessaie.`, "error", "Presque !");
         if (A.state.attempts >= 2) document.getElementById("lessonHint")?.classList.add("show");
+        setTimeout(() => {
+          const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          document.getElementById("lessonMission")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }, 350);
       }
       running = false;
     };
     document.getElementById("verifyLesson")?.addEventListener("click", runTests);
+    document.getElementById("verifyLessonBottom")?.addEventListener("click", runTests);
   };
 
   /* ================= LAB ================= */

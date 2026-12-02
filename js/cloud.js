@@ -426,6 +426,7 @@ window.PQ_CLOUD = (() => {
         crystals: Number(prog.crystals ?? row.crystals) || 0,
         streak: Number(prog.streak ?? row.streak) || 0,
         lessonsDone: Object.keys(prog.completed || {}).length || Number(row.lessons_done) || 0,
+        quizzes: Object.keys(prog.quiz || {}).length,
         weeklyXp: weekXp,
         lastActive: prog.lastActive || row.last_active,
         updatedAt: row.updated_at,

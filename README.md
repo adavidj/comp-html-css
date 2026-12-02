@@ -26,15 +26,16 @@ Le site est 100 % statique : **Netlify Drop**, GitHub Pages, Cloudflare Pages ou
 ## Ce qu'il y a dedans
 
 ### Parcours complet — 5 chapitres, 21 leçons
-1. **HTML — Les fondations** : structure, texte, liens, images, listes.
-2. **Sémantique & accessibilité** : landmarks, formulaires, `alt`, `aria-label`, meta.
-3. **CSS — Le style** : sélecteurs, cascade, typographie, box model, pseudo-classes.
+1. **HTML — Les fondations** : structure, texte, liens, images, listes. **100 % HTML, sans CSS** : on apprend les balises, leur rôle et leur imbrication, avec un aperçu brut comme dans un navigateur.
+2. **Sémantique & accessibilité** : landmarks, formulaires, `alt`, `aria-label`, meta. Toujours sans CSS.
+3. **CSS — Le style** : brancher `style.css`, anatomie d'une règle, sélecteurs, cascade, typographie, box model, pseudo-classes.
 4. **Mise en page moderne** : Flexbox, Grid, responsive, positionnement.
 5. **Projet final** : portfolio complet, variables CSS, thème, finitions accessibles, boss final à 10 vérifications.
 
 Chaque leçon contient :
-- des objectifs et une théorie courte ;
-- un atelier HTML/CSS avec aperçu en direct ;
+- une **mission en haut de page** : le but, les points à cocher et les XP en jeu, visibles avant même de lire la théorie ;
+- des objectifs et une théorie courte, avec des exemples affichés **ligne par ligne** ;
+- un atelier HTML/CSS avec aperçu en direct (HTML seul dans les deux premiers chapitres) ;
 - un défi **auto-corrigé** qui inspecte le DOM, les styles calculés et le CSS réel ;
 - des indices, une solution, des notes personnelles auto-sauvegardées ;
 - des XP, des cristaux et un déblocage de badges.
@@ -44,7 +45,8 @@ Chaque leçon contient :
 - **Cristaux** : gagnés avec les leçons, badges et quêtes.
 - **Série quotidienne** : suivi des jours consécutifs.
 - **Mission du jour** : 1 leçon, 5 flashcards, 100 XP → 60 cristaux + 30 XP.
-- **14 badges** : progression, chapitres, séries, XP, flashcards, équipe, boss final.
+- **15 badges** : progression, chapitres, séries, XP, flashcards, équipe, quiz, boss final.
+- **Quiz éclair** : après chaque défi, une question ciblée avec explication. Bonne réponse = +5 XP et badge « Esprit clair » après 10 quiz. On ne valide pas seulement des tests : on vérifie qu'on sait expliquer. Le chemin affiche 🧠 quand le quiz est réussi.
 - **Classement local** : cette semaine, XP totale et équipes.
 
 ### Arène — 4 sprints chronométrés
@@ -121,9 +123,9 @@ supabase/
 ## Vérifications effectuées
 
 - `node --check` sur tous les fichiers JS.
-- Tests Playwright desktop et mobile : navigation complète, inscription, connexion depuis l'accueil **et** depuis l'app, déconnexion, migration invité, création et jointure d'équipe, lien d'invitation, chat, quête d'équipe, classement, flashcards (souris + clavier), export/import JSON, réinitialisation, renommage, thème et sons.
+- Tests Playwright desktop et mobile : navigation complète, inscription, connexion depuis l'accueil **et** depuis l'app, déconnexion, migration invité, création et jointure d'équipe, lien d'invitation, chat, quête d'équipe, classement, flashcards (souris + clavier), quiz éclair, export/import JSON, réinitialisation, renommage, thème et sons.
 - Tests cloud avec un Supabase simulé : inscription, connexion, envoi de progression, équipe partagée, chat, classement commun, espace Coach et export CSV.
-- Test de bout en bout contre un **vrai projet Supabase** : deux inscriptions, leçons validées, équipe rejointe par code, chat, classement partagé, espace Coach, export CSV — 23/23 vérifications, 0 erreur.
+- Test de bout en bout contre un **vrai projet Supabase** : deux inscriptions, leçons validées, quiz éclair, équipe rejointe par code, chat, classement partagé, espace Coach, export CSV — 28/28 vérifications, 0 erreur.
 - Repli vérifié quand Supabase est injoignable : l'app s'ouvre en mode invité, sans erreur.
 - Les **21 leçons** et les **4 sprints** sont validés automatiquement en chargeant leur solution : tous les tests passent.
 - Audit des liens internes de l'accueil : aucun lien cassé.

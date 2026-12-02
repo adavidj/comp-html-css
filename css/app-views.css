@@ -1462,7 +1462,7 @@ html[data-theme="light"] .lab-editor {
 /* ================= COACH ================= */
 .coach-stats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -1543,6 +1543,14 @@ html[data-theme="light"] .lab-editor {
   color: var(--muted-2);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+.coach-metric em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 8px;
+  color: var(--muted-2);
+  white-space: nowrap;
 }
 .coach-week small {
   font-size: 8.5px;

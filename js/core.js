@@ -213,6 +213,7 @@ const PQ = (() => {
     )}</strong><span></span></div>`;
     el.querySelector("span:last-child").textContent = message;
     stack.appendChild(el);
+    while (stack.children.length > 3) stack.firstElementChild.remove();
     setTimeout(() => {
       el.classList.add("out");
       setTimeout(() => el.remove(), 280);

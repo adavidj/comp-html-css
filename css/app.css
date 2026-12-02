@@ -1111,6 +1111,80 @@ html[data-theme="light"] .app-bg {
   gap: 22px;
   align-items: start;
 }
+.mission-card {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--lime) 34%, var(--line));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--lime) 9%, transparent), transparent 58%),
+    var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+.mission-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mission-ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--lime-soft);
+  border: 1px solid color-mix(in srgb, var(--lime) 28%, transparent);
+  font-size: 17px;
+  flex: 0 0 auto;
+}
+.mission-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mission-copy .eyebrow {
+  color: var(--lime);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+}
+.mission-prompt {
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 500;
+}
+.mission-rewards {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.mission-rewards .chip {
+  font-size: 8.5px;
+  padding: 3px 8px;
+}
+.mission-cta {
+  flex: 0 0 auto;
+}
+.mission-card .checks-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.mission-card .check-item {
+  padding: 8px 10px;
+  font-size: 10.5px;
+  background: color-mix(in srgb, var(--panel-2) 70%, transparent);
+}
+.mission-card .check-item .check-ico {
+  width: 19px;
+  height: 19px;
+  font-size: 8.5px;
+}
 .lesson-theory {
   min-width: 0;
 }
@@ -1241,7 +1315,21 @@ html[data-theme="light"] .code-card {
   font-size: 11px;
   line-height: 1.8;
   color: #d7d2e8;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.code-card pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .tip-card-app {
   display: flex;
@@ -1405,6 +1493,7 @@ html[data-theme="light"] .editor-pane {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
   padding: 8px 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   background: #0b0913;
@@ -1440,6 +1529,14 @@ html[data-theme="light"] .editor-actions {
   border-color: transparent;
   color: var(--lime-ink);
   font-weight: 600;
+}
+.editor-btn.verify {
+  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
+  color: var(--lime);
+}
+.editor-btn.verify:hover {
+  border-color: var(--lime);
+  background: color-mix(in srgb, var(--lime) 12%, transparent);
 }
 .preview-block {
   border-top: 1px solid var(--line);
@@ -1489,6 +1586,12 @@ html[data-theme="light"] .editor-actions {
   padding: 16px;
   border-top: 1px solid var(--line);
   background: var(--panel);
+}
+.challenge-block-top {
+  padding: 12px 14px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
 }
 .challenge-title {
   display: flex;
@@ -1626,6 +1729,154 @@ html[data-theme="light"] .editor-actions {
   font-size: 12px;
   flex: 0 0 auto;
 }
+.quiz-block {
+  display: none;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent);
+  background: var(--panel-2);
+}
+.quiz-block.show {
+  display: block;
+  animation: quiz-in 0.25s ease both;
+}
+@keyframes quiz-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.quiz-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.quiz-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--violet) 18%, transparent);
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+.quiz-head b {
+  display: block;
+  font-size: 11.5px;
+}
+.quiz-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.quiz-item + .quiz-item {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.quiz-q {
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.quiz-q code,
+.quiz-option code,
+.quiz-why code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--panel-3);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+.quiz-options {
+  display: grid;
+  gap: 6px;
+}
+.quiz-option {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
+  transform: translateX(2px);
+}
+.quiz-option.correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.quiz-option.wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+  animation: quiz-shake 0.2s ease;
+}
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.quiz-option.correct:disabled {
+  opacity: 1;
+}
+@keyframes quiz-shake {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+.quiz-why {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--panel-3);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.quiz-why.ok {
+  background: var(--green-soft);
+  color: var(--text);
+}
+.quiz-foot {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--green);
+}
+.quiz-block.is-done {
+  border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  background: var(--green-soft);
+}
+.quiz-done {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quiz-done > span {
+  font-size: 20px;
+}
+.quiz-done b {
+  display: block;
+  font-size: 11.5px;
+}
+.quiz-done small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
 .lesson-pager {
   display: flex;
   align-items: center;
@@ -1710,6 +1961,21 @@ html[data-theme="light"] .editor-actions {
   }
 }
 @media (max-width: 720px) {
+  .mission-card {
+    padding: 14px;
+  }
+  .mission-main {
+    flex-wrap: wrap;
+  }
+  .mission-cta {
+    width: 100%;
+  }
+  .mission-card .checks-list {
+    grid-template-columns: 1fr;
+  }
+  .editor-actions .editor-hint {
+    display: none;
+  }
   .app-topbar {
     height: 62px;
     gap: 10px;
