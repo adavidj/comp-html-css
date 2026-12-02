@@ -123,6 +123,7 @@ supabase/
 - `node --check` sur tous les fichiers JS.
 - Tests Playwright desktop et mobile : navigation complète, inscription, connexion depuis l'accueil **et** depuis l'app, déconnexion, migration invité, création et jointure d'équipe, lien d'invitation, chat, quête d'équipe, classement, flashcards (souris + clavier), export/import JSON, réinitialisation, renommage, thème et sons.
 - Tests cloud avec un Supabase simulé : inscription, connexion, envoi de progression, équipe partagée, chat, classement commun, espace Coach et export CSV.
+- Test de bout en bout contre un **vrai projet Supabase** : deux inscriptions, leçons validées, équipe rejointe par code, chat, classement partagé, espace Coach, export CSV — 23/23 vérifications, 0 erreur.
 - Repli vérifié quand Supabase est injoignable : l'app s'ouvre en mode invité, sans erreur.
 - Les **21 leçons** et les **4 sprints** sont validés automatiquement en chargeant leur solution : tous les tests passent.
 - Audit des liens internes de l'accueil : aucun lien cassé.
