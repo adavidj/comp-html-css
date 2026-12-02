@@ -102,12 +102,9 @@ Adresse : `https://TON_PSEUDO.github.io/pixel-quest/`
 
 ## Activer les vrais comptes, les classements partagés et l'espace Coach
 
-C'est déjà codé. Il suffit de :
+Le code est prêt et **`js/config.js` contient déjà l'URL du projet et la clé publique**. Il reste deux actions dans Supabase :
 
-1. créer un projet **Supabase gratuit** ;
-2. exécuter **`supabase/schema.sql`** dans le SQL Editor ;
-3. désactiver « Confirm email » (ou confirmer les adresses) ;
-4. coller l'URL du projet et la clé **anon public** dans **`js/config.js`** ;
-5. redéployer.
+1. exécuter **`supabase/schema.sql`** dans le **SQL Editor** (crée les tables et les règles RLS) ;
+2. **désactiver « Confirm email »** (Authentication → Providers → Email) : l'envoi d'e-mails gratuit est très limité et bloquerait les inscriptions du club.
 
-Le guide détaillé, avec le dépannage et la liste des adresses coach, est dans **[SUPABASE.md](SUPABASE.md)**. L'application reste utilisable en local-first tant que les clés sont vides, et repasse automatiquement en local si Supabase est injoignable.
+Puis redéploie. Le guide détaillé, avec le dépannage et la liste des adresses coach, est dans **[SUPABASE.md](SUPABASE.md)**. L'application reste utilisable en local-first tant que les clés sont vides, et repasse automatiquement en local si Supabase est injoignable.

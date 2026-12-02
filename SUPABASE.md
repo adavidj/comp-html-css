@@ -27,7 +27,8 @@ Par défaut, Pixel Quest est **local-first** : chaque navigateur garde ses donn�
 ## 3. Régler l'authentification
 
 1. Menu de gauche : **Authentication** → **Providers** → **Email**.
-2. Pour un club, le plus simple est de **désactiver « Confirm email »** : les membres peuvent se connecter immédiatement après l'inscription.
+2. Pour un club, **désactive « Confirm email »** : les membres peuvent se connecter immédiatement après l'inscription.
+   - ⚠️ L'envoi d'e-mails intégré à l'offre gratuite Supabase est **très limité** (quelques messages par heure). Avec la confirmation activée, les inscriptions du club seront bloquées après quelques membres. La désactiver évite ce problème.
    - Si tu laisses la confirmation activée, chaque membre devra cliquer sur un lien reçu par e-mail avant sa première connexion.
 3. Vérifie que **Email** est bien activé.
 
